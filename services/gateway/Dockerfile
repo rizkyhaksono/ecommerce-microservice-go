@@ -5,7 +5,7 @@ COPY services/gateway/ ./services/gateway/
 RUN cd services/gateway && go mod download && \
     CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /srv/gateway .
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --no-cache curl && \
     addgroup -g 1001 -S appgroup && \
     adduser -u 1001 -S appuser -G appgroup
